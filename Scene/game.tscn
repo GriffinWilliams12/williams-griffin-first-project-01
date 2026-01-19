@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://bhuiiu2bg6omv"]
+
+[ext_resource type="PackedScene" uid="uid://bb54cir140ide" path="res://Scene/player.tscn" id="1_mhtsl"]
+[ext_resource type="Texture2D" uid="uid://di426c3bmmnjs" path="res://Assets/2D Resources/2D Resources/tilesets/middle.png" id="2_w51g1"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mhtsl"]
+
+[node name="Game" type="Node2D"]
+position = Vector2(-1, 0)
+
+[node name="Player" parent="." instance=ExtResource("1_mhtsl")]
+position = Vector2(-1, -27)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(4, 4)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("WorldBoundaryShape2D_mhtsl")
+
+[node name="Middle" type="Sprite2D" parent="."]
+position = Vector2(-50, 384)
+rotation = 3.143888
+scale = Vector2(2, 2)
+texture = ExtResource("2_w51g1")
+offset = Vector2(-25, 6)
